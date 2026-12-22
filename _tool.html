@@ -1,0 +1,37 @@
+<section id="tool" class="tool" aria-label="评分卡工具">
+<div class="card" id="a-sec">
+  <span class="idx">A</span>
+  <h2>30 分评分卡</h2>
+  <p class="intro">六项各 0–5 分，满分 30；对话给的优秀线是 ≥24 分。六项名称和阈值 <b>来源：用户 Grok 对话，未独立核验</b>。对话没写每一档怎么判，0–5 各档的说法（没有 / 很少 / 部分 / 基本做到 / 做到 / 清楚且一致）是本站拟定的 <b>建议值</b>。</p>
+  <div class="meta">
+    <label>材料名称<input id="m-name" maxlength="40" placeholder="例如：XX 产品介绍页 v2"></label>
+    <label>材料类型<select id="m-kind"></select></label>
+  </div>
+  <div id="crit" class="crit"></div>
+  <div id="a-out" class="out" aria-live="polite"></div>
+  <p class="btns"><button type="button" id="b-save">存一份到本机记录</button> <button type="button" id="b-json" class="ghost">导出 JSON</button> <button type="button" id="b-reset" class="ghost">清空打分</button></p>
+  <h3>本机记录（用来对比修改前后）</h3>
+  <div class="scroll"><table id="hist" class="spec"><caption class="sr">评分记录</caption><thead><tr><th>时间</th><th>材料</th><th>类型</th><th>各项<span class="fine">（按 1–6 项顺序）</span></th><th>总分</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="card" id="b-sec">
+  <span class="idx">B</span>
+  <h2>六段结构对照</h2>
+  <p class="intro">对话提炼的通用结构：世界变化 / 问题 → 现状代价 → 差异化愿景 → 证据与机制 → 信任锚点 → 决策引导（<b>来源：用户 Grok 对话，未独立核验</b>）。把你材料里的每一段对应到这六段，填它在材料中出现的顺序；没有的留空。</p>
+  <div class="scroll"><table id="stages" class="spec"><caption class="sr">六段结构对照</caption><thead><tr><th>通用结构</th><th>出现顺序</th><th>材料里对应的内容（可选）</th></tr></thead><tbody></tbody></table></div>
+  <div id="b-out" class="out" aria-live="polite"></div>
+</div>
+<div class="card" id="c-sec">
+  <span class="idx">C</span>
+  <h2>「证据先于形容词」提示</h2>
+  <p class="intro">贴一段材料文字，按句子检查：哪句用了「领先、革命性、极致」这类形容，却没有数字。只是提示，不代替打分；词表是本站拟定的 <b>建议值</b>。文字只在你的浏览器里处理。</p>
+  <label class="full">材料文字<textarea id="c-text" rows="6" placeholder="每句一行，或用句号分开"></textarea></label>
+  <p class="btns"><button type="button" id="c-sample" class="ghost">填入示例文字</button></p>
+  <div id="c-out" aria-live="polite"></div>
+</div>
+<div class="card" id="d-sec">
+  <span class="idx">D</span>
+  <h2>对话提到的案例（只列结构，不复制原设计）</h2>
+  <div class="scroll"><table id="cases" class="spec"><caption class="sr">对话提到的案例</caption><thead><tr><th>类型</th><th>对话的拆解</th></tr></thead><tbody></tbody></table></div>
+  <p class="fine">来源：用户 Grok 对话，未独立核验。对话另有一份 9.2 KB 的 Markdown 附件，本站拿不到。</p>
+</div>
+</section>

@@ -1,0 +1,196 @@
+{
+  "at": "2026-12-22T09:44:15.113Z",
+  "base": "http://127.0.0.1:18338/",
+  "passed": 30,
+  "total": 30,
+  "results": [
+    {
+      "name": "六项评分，满分 30，优秀线 24（对话）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "六段通用结构",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "4+3+5+4+4+4 = 24",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "24 分达到优秀线",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "23 分低于优秀线，差 1 分",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "有未打分项时不算完成",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "超过 5 的分按 5 计",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "最弱项：差异明确度 3",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "并列最弱都列出",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "结构 1-6 顺序一致",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "结构：缺第 5 段，第 3、4 段顺序颠倒",
+      "pass": true,
+      "info": {
+        "missing": [
+          4
+        ],
+        "dup": [],
+        "inversions": [
+          [
+            2,
+            3
+          ]
+        ],
+        "inOrder": false
+      }
+    },
+    {
+      "name": "结构：重复位置被找出",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "文字提示：3 句，2 句有形容没数字",
+      "pass": true,
+      "info": [
+        {
+          "i": 0,
+          "text": "我们是行业领先的平台。",
+          "hype": [
+            "领先"
+          ],
+          "hasNumber": false,
+          "flag": true
+        },
+        {
+          "i": 1,
+          "text": "试点中发票平均提前 9 天付款。",
+          "hype": [],
+          "hasNumber": true,
+          "flag": false
+        },
+        {
+          "i": 2,
+          "text": "体验极致。",
+          "hype": [
+            "极致"
+          ],
+          "hasNumber": false,
+          "flag": true
+        }
+      ]
+    },
+    {
+      "name": "有形容也有数字的句子不标",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "初始显示「还有项目没打分」",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "结构初始提示「还没填」，不把六段都列成缺",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "记录表头写明各项顺序",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "评分区 6 组，案例表 9 行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "打 4/3/5/4/4/4 后总分 24，达到优秀线",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "页面指出最弱项是差异明确度",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "存一份记录后表格 1 行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "改一项后总分变 22，低于优秀线",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "载入记录后回到 24 分",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "结构：提示缺「信任锚点」和顺序不同",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "示例文字：有形容没数字 2 句",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "刷新后打分、结构、记录都保留",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "导出 JSON：总分 24，含阈值和来源说明",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "删除记录后为空",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "总分条旁标出「红线 = 24 分」",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "页面脚本无错误",
+      "pass": true,
+      "info": []
+    }
+  ]
+}

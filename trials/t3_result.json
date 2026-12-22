@@ -1,0 +1,70 @@
+{
+ "writeGood": {
+  "ok": true,
+  "flagged": 3,
+  "total": 6,
+  "detail": [
+   {
+    "h": "The world's most revolutionary platform for teams",
+    "n": 0,
+    "why": []
+   },
+   {
+    "h": "Invoices are paid 9 days faster on average in our pilot",
+    "n": 1,
+    "why": [
+     "\"are paid\" may be passive voice"
+    ]
+   },
+   {
+    "h": "It is believed that our solution is very unique",
+    "n": 3,
+    "why": [
+     "\"It is\" is wordy or unneeded",
+     "\"is believed\" may be passive voice",
+     "\"very\" is a weasel word and can weaken meaning"
+    ]
+   },
+   {
+    "h": "Cut onboarding from 3 weeks to 4 days",
+    "n": 0,
+    "why": []
+   },
+   {
+    "h": "An amazing, best-in-class experience",
+    "n": 1,
+    "why": [
+     "\"amazing\" is wordy or unneeded"
+    ]
+   },
+   {
+    "h": "Our guys will handle the rollout",
+    "n": 0,
+    "why": []
+   }
+  ],
+  "zhFlagged": 0,
+  "version": "1.0.8"
+ },
+ "alex": {
+  "ok": true,
+  "flagged": 1,
+  "detail": [
+   [],
+   [],
+   [],
+   [],
+   [],
+   [
+    "`guys` may be insensitive, use `people`, `persons`, `folks` instead"
+   ]
+  ],
+  "version": "11.0.1"
+ },
+ "marp": {
+  "ok": true,
+  "slides": 5,
+  "bytes": 109554,
+  "version": "4.5.1"
+ }
+}

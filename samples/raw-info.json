@@ -1,0 +1,172 @@
+{
+ "marp-team/marp-cli": {
+  "full": "marp-team/marp-cli",
+  "stars": 3971,
+  "archived": false,
+  "lic": "MIT",
+  "branch": "main",
+  "desc": "A CLI interface for Marp and Marpit based converters",
+  "sha": "ffc4128",
+  "date": "2026-09-08T14:23:33Z"
+ },
+ "btford/write-good": {
+  "full": "btford/write-good",
+  "stars": 5110,
+  "archived": false,
+  "lic": "MIT",
+  "branch": "master",
+  "desc": "Naive linter for English prose",
+  "sha": "6940b03",
+  "date": "2025-03-10T04:04:12Z"
+ },
+ "get-alex/alex": {
+  "full": "get-alex/alex",
+  "stars": 5113,
+  "archived": false,
+  "lic": "MIT",
+  "branch": "main",
+  "desc": "Catch insensitive, inconsiderate writing",
+  "sha": "9a57595",
+  "date": "2024-11-27T17:45:46Z"
+ },
+ "hakimel/reveal.js": {
+  "full": "hakimel/reveal.js",
+  "stars": 72785,
+  "archived": false,
+  "lic": "MIT",
+  "branch": "master",
+  "desc": "The HTML Presentation Framework",
+  "sha": "e240e17",
+  "date": "2026-09-30T19:38:07Z"
+ },
+ "slidevjs/slidev": {
+  "full": "slidevjs/slidev",
+  "stars": 49867,
+  "archived": false,
+  "lic": "MIT",
+  "branch": "main",
+  "desc": "Presentation Slides for Developers",
+  "sha": "5bbb54d",
+  "date": "2026-12-17T01:52:25Z"
+ },
+ "marp-team/marpit": {
+  "full": "marp-team/marpit",
+  "stars": 1404,
+  "archived": false,
+  "lic": "MIT",
+  "branch": "main",
+  "desc": "The skinny framework for creating slide deck from Markdown",
+  "sha": "9f20751",
+  "date": "2026-09-30T02:51:24Z"
+ },
+ "impress/impress.js": {
+  "full": "impress/impress.js",
+  "stars": 38146,
+  "archived": false,
+  "lic": "MIT",
+  "branch": "master",
+  "desc": "It's a presentation framework based on the power of CSS3 transforms and transitions in modern browsers and inspired by the idea behind prezi.com.",
+  "sha": "b44b969",
+  "date": "2026-07-23T07:05:15Z"
+ },
+ "errata-ai/vale": {
+  "full": "vale-cli/vale",
+  "stars": 6541,
+  "archived": false,
+  "lic": "MIT",
+  "branch": "v3",
+  "desc": ":pencil: A markup-aware linter for prose built with speed and extensibility in mind.",
+  "sha": "2e7c753",
+  "date": "2026-12-16T23:05:14Z"
+ },
+ "textlint/textlint": {
+  "full": "textlint/textlint",
+  "stars": 3227,
+  "archived": false,
+  "lic": "MIT",
+  "branch": "master",
+  "desc": "textlint is the pluggable linter for natural language text.",
+  "sha": "b003b44",
+  "date": "2026-12-09T12:03:13Z"
+ },
+ "retextjs/retext": {
+  "full": "retextjs/retext",
+  "stars": 2434,
+  "archived": false,
+  "lic": "MIT",
+  "branch": "main",
+  "desc": "natural language processor powered by plugins part of the @unifiedjs collective",
+  "sha": "04580e5",
+  "date": "2025-02-04T14:37:27Z"
+ },
+ "typst/typst": {
+  "full": "typst/typst",
+  "stars": 57914,
+  "archived": false,
+  "lic": "Apache-2.0",
+  "branch": "main",
+  "desc": "A markup-based typesetting system that is powerful and easy to learn.",
+  "sha": "1af45c6",
+  "date": "2026-12-11T09:55:49Z"
+ },
+ "quarto-dev/quarto-cli": {
+  "full": "quarto-dev/quarto-cli",
+  "stars": 6275,
+  "archived": false,
+  "lic": "NOASSERTION",
+  "branch": "main",
+  "desc": "Open-source scientific and technical publishing system built on Pandoc.",
+  "sha": "79d6b8b",
+  "date": "2026-12-16T19:00:33Z"
+ },
+ "jgm/pandoc": {
+  "full": "jgm/pandoc",
+  "stars": 47310,
+  "archived": false,
+  "lic": "GPL-2.0",
+  "branch": "main",
+  "desc": "Universal markup converter",
+  "sha": "b9c90f7",
+  "date": "2026-12-17T04:56:30Z"
+ },
+ "mailchimp/content-style-guide": {
+  "full": "mailchimp/content-style-guide",
+  "stars": 565,
+  "archived": false,
+  "lic": "NOASSERTION",
+  "branch": "master",
+  "desc": "This is our company style guide. It helps us write clear and consistent content across teams and channels",
+  "sha": "c369d82",
+  "date": "2022-05-04T22:34:54Z"
+ },
+ "basecamp/handbook": {
+  "full": "basecamp/handbook",
+  "stars": 6668,
+  "archived": false,
+  "lic": null,
+  "branch": "master",
+  "desc": "37signals Employee Handbook",
+  "sha": "c953606",
+  "date": "2026-05-01T12:18:05Z"
+ },
+ "18F/content-guide": {
+  "full": "18F/content-guide",
+  "stars": 84,
+  "archived": true,
+  "lic": "NOASSERTION",
+  "branch": "18f-pages",
+  "desc": "18F Content Guide",
+  "sha": "1b1723d",
+  "date": "2023-12-14T21:02:02Z"
+ },
+ "alphagov/govuk-design-system": {
+  "full": "alphagov/govuk-design-system",
+  "stars": 700,
+  "archived": false,
+  "lic": "MIT",
+  "branch": "main",
+  "desc": "One place for service teams to find styles, components and patterns for designing government services.",
+  "sha": "c19043f",
+  "date": "2026-12-17T09:16:05Z"
+ }
+}

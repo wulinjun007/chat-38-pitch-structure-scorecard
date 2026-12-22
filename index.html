@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>商业表达结构评分卡 · 六项 30 分、六段结构对照</title>
+<meta name="description" content="给发布会、产品页、融资演示、招聘材料等商业表达打分：六项各 0–5 分，对照六段通用结构，找出有形容却没证据的句子，保存修改前后的评分。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#tool">跳到评分卡</a>
+<header class="top">
+  <div class="tabs" aria-hidden="true"><span class="on">评分卡</span><span>结构</span><span>证据</span><span>记录</span></div>
+  <div class="cover">
+    <div class="kicker">No.38 · 讲稿提词卡 · PITCH STRUCTURE SCORECARD</div>
+    <h1>商业表达结构评分卡</h1>
+    <p class="lead">发布会、产品页、融资演示、招聘材料，写完以后拿这张卡对一遍：问题讲清了吗，差异说得出吗，证据在形容词前面吗，读者知道下一步做什么吗。打完分存下来，改完再打一次，看哪一项变了。</p>
+  </div>
+  <nav class="toc" aria-label="目录"><a href="#tool">评分卡</a><a href="#b-sec">结构</a><a href="#c-sec">证据</a><a href="#s01">01 方案</a><a href="#s02">02 AI 思维</a><a href="#s03">03 仓库</a><a href="#s04">04 第一性</a><a href="#s06">06 放大</a><a href="#s07">07 风险</a><a href="#s08">08 模型</a><a href="#s09">09 去 AI 味</a><a href="#verify">10 验证</a></nav>
+</header>
+<main>
+<section class="honest" aria-labelledby="honest-h">
+  <h2 id="honest-h">数据边界</h2>
+  <p>对话提出了六项评分（问题清晰度、差异明确度、证据强度、信任机制、决策引导、结构经济性）、满分 30、优秀线 ≥24，以及六段通用结构。这些 <b>来源：用户 Grok 对话，未独立核验</b>。对话说附件里有每项的打分方法，本站拿不到附件，所以 0–5 各档的描述是本站拟定的建议值。</p>
+  <p>本站 2026-12-17 抓取了 Mailchimp 内容风格指南的「Voice and Tone」页和 Netflix 文化手册页，只用来对照对话提到的两个案例名称，没有逐句核对对话的拆解。</p>
+</section>
+<section id="tool" class="tool" aria-label="评分卡工具">
+<div class="card" id="a-sec">
+  <span class="idx">A</span>
+  <h2>30 分评分卡</h2>
+  <p class="intro">六项各 0–5 分，满分 30；对话给的优秀线是 ≥24 分。六项名称和阈值 <b>来源：用户 Grok 对话，未独立核验</b>。对话没写每一档怎么判，0–5 各档的说法（没有 / 很少 / 部分 / 基本做到 / 做到 / 清楚且一致）是本站拟定的 <b>建议值</b>。</p>
+  <div class="meta">
+    <label>材料名称<input id="m-name" maxlength="40" placeholder="例如：XX 产品介绍页 v2"></label>
+    <label>材料类型<select id="m-kind"></select></label>
+  </div>
+  <div id="crit" class="crit"></div>
+  <div id="a-out" class="out" aria-live="polite"></div>
+  <p class="btns"><button type="button" id="b-save">存一份到本机记录</button> <button type="button" id="b-json" class="ghost">导出 JSON</button> <button type="button" id="b-reset" class="ghost">清空打分</button></p>
+  <h3>本机记录（用来对比修改前后）</h3>
+  <div class="scroll"><table id="hist" class="spec"><caption class="sr">评分记录</caption><thead><tr><th>时间</th><th>材料</th><th>类型</th><th>各项<span class="fine">（按 1–6 项顺序）</span></th><th>总分</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="card" id="b-sec">
+  <span class="idx">B</span>
+  <h2>六段结构对照</h2>
+  <p class="intro">对话提炼的通用结构：世界变化 / 问题 → 现状代价 → 差异化愿景 → 证据与机制 → 信任锚点 → 决策引导（<b>来源：用户 Grok 对话，未独立核验</b>）。把你材料里的每一段对应到这六段，填它在材料中出现的顺序；没有的留空。</p>
+  <div class="scroll"><table id="stages" class="spec"><caption class="sr">六段结构对照</caption><thead><tr><th>通用结构</th><th>出现顺序</th><th>材料里对应的内容（可选）</th></tr></thead><tbody></tbody></table></div>
+  <div id="b-out" class="out" aria-live="polite"></div>
+</div>
+<div class="card" id="c-sec">
+  <span class="idx">C</span>
+  <h2>「证据先于形容词」提示</h2>
+  <p class="intro">贴一段材料文字，按句子检查：哪句用了「领先、革命性、极致」这类形容，却没有数字。只是提示，不代替打分；词表是本站拟定的 <b>建议值</b>。文字只在你的浏览器里处理。</p>
+  <label class="full">材料文字<textarea id="c-text" rows="6" placeholder="每句一行，或用句号分开"></textarea></label>
+  <p class="btns"><button type="button" id="c-sample" class="ghost">填入示例文字</button></p>
+  <div id="c-out" aria-live="polite"></div>
+</div>
+<div class="card" id="d-sec">
+  <span class="idx">D</span>
+  <h2>对话提到的案例（只列结构，不复制原设计）</h2>
+  <div class="scroll"><table id="cases" class="spec"><caption class="sr">对话提到的案例</caption><thead><tr><th>类型</th><th>对话的拆解</th></tr></thead><tbody></tbody></table></div>
+  <p class="fine">来源：用户 Grok 对话，未独立核验。对话另有一份 9.2 KB 的 Markdown 附件，本站拿不到。</p>
+</div>
+</section>
+
+<section class="gallery" aria-label="插图">
+  <figure><img data-img="hero" alt="插图：一叠横格索引卡，旁边有黄色荧光笔和红铅笔（AI 生成）" width="1280" height="720"><figcaption>插图 A　横格索引卡（<span class="ai">AI 生成</span>；卡片上的笔迹不是文字）</figcaption></figure>
+  <figure><img data-img="room" alt="插图：会议室里一位讲者面对一块空白投影幕，台下坐着听众（AI 生成）" width="1152" height="864"><figcaption>插图 B　讲之前（<span class="ai">AI 生成</span>；屏幕是空白的，人物是示意）</figcaption></figure>
+</section>
+<article class="doc">
+<blockquote>
+<p>来源对话：Grok「全球商业表达优秀案例分析」（资产67）。用户要研究企业发布会、产品介绍页、融资演示、招聘材料、品牌手册、商业计划书和销售资料，分析每份材料如何建立信任、解释问题、突出差异、提供证据和引导决策，提取通用表达结构，建立不同行业的信息组织方法和原创案例评价标准，不复制原始设计资产。Grok 回复说已保存一份 9.2 KB 的 Markdown 附件，本站拿不到附件，只用回复正文。正文里的结构、案例拆解和评分标准 <strong>来源：用户 Grok 对话，未独立核验</strong>。</p>
+</blockquote>
+<h2 id="s01">01 方案</h2>
+<h3>专家 4 问</h3>
+<ol>
+<li><strong>评分卡能不能直接用？</strong> 对话给了六项和「优秀阈值 ≥24 分」，但正文没写每一项 0–5 分怎么判，说这部分在附件里。没有各档标准，两个人给同一份材料打分可能差很多。本站先拟了一套各档描述作为建议值，并写明需要用同一批评分人校准。</li>
+<li><strong>通用结构适合所有材料吗？</strong> 「世界变化 / 问题 → 现状代价 → 差异化愿景 → 证据与机制 → 信任锚点 → 决策引导」更适合发布会和销售资料。招聘材料和品牌手册的目的不同，顺序不一定一样。所以结构对照只提示「和通用结构不同」，不判错。</li>
+<li><strong>「证据先于形容词」怎么落到操作？</strong> 可以先找「有形容、没数字」的句子。本站做了一个按句子的提示：出现「领先、革命性、极致」等词且这句没有数字时标出来。这只是提示，不等于证据不足。</li>
+<li><strong>怎么知道改好了？</strong> 同一份材料改前改后各打一次分，存在本机记录里对比。</li>
+</ol>
+<h3>重写后的需求（①–⑤）</h3>
+<p>① <strong>用户和触发点</strong>：要写发布会稿、产品页、融资演示或作品集讲解的人；触发点是材料写完、发出去之前。（推断）</p>
+<p>② <strong>MVP</strong>：本站四块。A 30 分评分卡：六项各 0–5 分，显示总分、是否达到 24 分、最弱的一项，可存本机记录、导出 JSON；B 六段结构对照：给每段填出现顺序，提示缺段、重复和顺序不同；C 「证据先于形容词」提示：按句子标出有形容没数字的句子；D 对话提到的案例列表，只列结构。</p>
+<p>③ <strong>定价阶梯（建议值）</strong>：网页免费；¥19 评分卡 PDF + 六段结构填写模板；¥299 一次材料结构评审（按评分卡逐项写意见）；¥1999 团队版：统一评分标准 + 多人打分对比表。全部是建议值，没有验证过付费意愿。</p>
+<p>④ <strong>7 天验证</strong>：D1 找 3 份公开的产品介绍页，自己按评分卡打分；D2 请 2 位同事独立打同样 3 份，比较分数差；D3 如果同一份材料两人总分差超过 3 分（建议值），先改各档描述；D4 用评分卡改一份自己的作品集讲解稿，记录改前改后分数；D5–D7 问 3 位写材料的人愿不愿意为逐项意见付费。</p>
+<p>⑤ <strong>标题、展示结构、风险</strong>：标题「商业表达结构评分卡」；首屏写清数据边界，接着是评分卡、结构对照、文字提示和案例列表。最大风险是把主观打分当成客观判定。</p>
+<p><strong>对话数字复算</strong>：</p>
+<ul>
+<li>六项 × 每项 5 分 = 30 分，和对话说的「30 分评分卡」一致。</li>
+<li>优秀线 24 分 ÷ 30 分 = 80%，平均每项 24 ÷ 6 = 4 分。</li>
+<li>距满分：30 − 24 = 6 分，也就是六项合计最多可以丢 6 分仍算优秀。</li>
+<li>附件 9.2 KB，本站拿不到，无法核对其中的打分方法。</li>
+</ul>
+<h2 id="s02">02 年薪四档的 AI 思维（推断）</h2>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>怎么用 AI 做这件事</th>
+<th>评估闭环</th>
+<th>对抗检查</th>
+<th>目标函数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30–80w</td>
+<td>让 AI 评价一份材料好不好</td>
+<td>看着有道理</td>
+<td>无</td>
+<td>评语长度</td>
+</tr>
+<tr>
+<td>100–300w</td>
+<td>按固定六项逐项打分并写出理由</td>
+<td>同一份材料多次打分是否一致</td>
+<td>问「这个分数的依据在材料哪一句」</td>
+<td>评分一致性</td>
+</tr>
+<tr>
+<td>500w–千万</td>
+<td>多人 + AI 共同打分，校准各档标准，记录改前改后</td>
+<td>改稿后读者理解度和行动率</td>
+<td>专找高分但读者看不懂的材料</td>
+<td>评分与真实反馈的相关性</td>
+</tr>
+<tr>
+<td>上亿</td>
+<td>跨行业案例库 + 评分标准成为团队表达规范</td>
+<td>用业务结果回校标准</td>
+<td>模板化表达、套话堆砌</td>
+<td>决策转化与长期信任</td>
+</tr>
+</tbody>
+</table>
+<p>全部是推断。</p>
+<h2 id="s03">03 GitHub 仓库调研</h2>
+<p>星标、许可证和最新提交于 2026-12-17（上海时间）核验。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>仓库</th>
+<th>★</th>
+<th>许可</th>
+<th>最新提交</th>
+<th>适配</th>
+<th>协同</th>
+<th>追踪</th>
+<th>维护</th>
+<th>总分</th>
+<th>状态</th>
+<th>可借机制</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/marp-team/marp-cli">marp-team/marp-cli</a></td>
+<td>3,971</td>
+<td>MIT</td>
+<td>ffc4128 2026-09-08</td>
+<td>32</td>
+<td>26</td>
+<td>14</td>
+<td>10</td>
+<td><strong>82</strong></td>
+<td>实测通过</td>
+<td>Markdown 分页生成幻灯片</td>
+<td>t3：生成 5 页幻灯片</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/btford/write-good">btford/write-good</a></td>
+<td>5,110</td>
+<td>MIT</td>
+<td>6940b03 2025-03-10</td>
+<td>30</td>
+<td>24</td>
+<td>12</td>
+<td>9</td>
+<td><strong>75</strong></td>
+<td>实测通过</td>
+<td>英文写作问题提示，给出理由</td>
+<td>t3：6 句里标出 3 句</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/get-alex/alex">get-alex/alex</a></td>
+<td>5,113</td>
+<td>MIT</td>
+<td>9a57595 2024-11-27</td>
+<td>26</td>
+<td>24</td>
+<td>12</td>
+<td>8</td>
+<td><strong>70</strong></td>
+<td>实测通过</td>
+<td>措辞是否体贴的检查</td>
+<td>t3：6 句里标出 1 句</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/hakimel/reveal.js">hakimel/reveal.js</a></td>
+<td>72,785</td>
+<td>MIT</td>
+<td>e240e17 2026-09-30</td>
+<td>24</td>
+<td>22</td>
+<td>12</td>
+<td>10</td>
+<td><strong>68</strong></td>
+<td>源码或文档可见</td>
+<td>HTML 幻灯片框架</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/slidevjs/slidev">slidevjs/slidev</a></td>
+<td>49,867</td>
+<td>MIT</td>
+<td>5bbb54d 2026-12-17</td>
+<td>24</td>
+<td>22</td>
+<td>12</td>
+<td>10</td>
+<td><strong>68</strong></td>
+<td>源码或文档可见</td>
+<td>Markdown 幻灯片</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/errata-ai/vale">errata-ai/vale</a></td>
+<td>6,541</td>
+<td>MIT</td>
+<td>2e7c753 2026-12-16</td>
+<td>24</td>
+<td>20</td>
+<td>12</td>
+<td>8</td>
+<td><strong>64</strong></td>
+<td>源码或文档可见</td>
+<td>可配置的文字风格检查</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/textlint/textlint">textlint/textlint</a></td>
+<td>3,227</td>
+<td>MIT</td>
+<td>b003b44 2026-12-09</td>
+<td>22</td>
+<td>20</td>
+<td>12</td>
+<td>9</td>
+<td><strong>63</strong></td>
+<td>源码或文档可见</td>
+<td>可插拔的文字检查</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/marp-team/marpit">marp-team/marpit</a></td>
+<td>1,404</td>
+<td>MIT</td>
+<td>9f20751 2026-09-30</td>
+<td>22</td>
+<td>20</td>
+<td>10</td>
+<td>9</td>
+<td><strong>61</strong></td>
+<td>源码或文档可见</td>
+<td>Marp 的渲染核心</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/impress/impress.js">impress/impress.js</a></td>
+<td>38,146</td>
+<td>MIT</td>
+<td>b44b969 2026-07-23</td>
+<td>18</td>
+<td>18</td>
+<td>10</td>
+<td>8</td>
+<td><strong>54</strong></td>
+<td>源码或文档可见</td>
+<td>空间位移式演示</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/retextjs/retext">retextjs/retext</a></td>
+<td>2,434</td>
+<td>MIT</td>
+<td>04580e5 2025-02-04</td>
+<td>18</td>
+<td>18</td>
+<td>10</td>
+<td>7</td>
+<td><strong>53</strong></td>
+<td>源码或文档可见</td>
+<td>自然语言文字检查</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/typst/typst">typst/typst</a></td>
+<td>57,914</td>
+<td>Apache-2.0</td>
+<td>1af45c6 2026-12-11</td>
+<td>14</td>
+<td>16</td>
+<td>10</td>
+<td>10</td>
+<td><strong>50</strong></td>
+<td>源码或文档可见</td>
+<td>排版系统</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/quarto-dev/quarto-cli">quarto-dev/quarto-cli</a></td>
+<td>6,275</td>
+<td>GitHub 未识别（NOASSERTION），读仓库 LICENSE 原文</td>
+<td>79d6b8b 2026-12-16</td>
+<td>14</td>
+<td>16</td>
+<td>10</td>
+<td>7</td>
+<td><strong>47</strong></td>
+<td>源码或文档可见</td>
+<td>文档与演示发布</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/jgm/pandoc">jgm/pandoc</a></td>
+<td>47,310</td>
+<td>GPL-2.0</td>
+<td>b9c90f7 2026-12-17</td>
+<td>12</td>
+<td>16</td>
+<td>10</td>
+<td>8</td>
+<td><strong>46</strong></td>
+<td>源码或文档可见</td>
+<td>文档格式转换</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/alphagov/govuk-design-system">alphagov/govuk-design-system</a></td>
+<td>700</td>
+<td>MIT</td>
+<td>c19043f 2026-12-17</td>
+<td>12</td>
+<td>14</td>
+<td>10</td>
+<td>9</td>
+<td><strong>45</strong></td>
+<td>源码或文档可见</td>
+<td>GOV.UK 设计系统（含内容写法）</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/mailchimp/content-style-guide">mailchimp/content-style-guide</a></td>
+<td>565</td>
+<td>GitHub 未识别（NOASSERTION），读仓库 LICENSE 原文</td>
+<td>c369d82 2022-05-04</td>
+<td>16</td>
+<td>14</td>
+<td>6</td>
+<td>3</td>
+<td><strong>39</strong></td>
+<td>源码或文档可见</td>
+<td>Mailchimp 内容风格指南源码</td>
+<td>最近提交 2022-05</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/basecamp/handbook">basecamp/handbook</a></td>
+<td>6,668</td>
+<td>GitHub 未给出许可，读仓库说明原文</td>
+<td>c953606 2026-05-01</td>
+<td>12</td>
+<td>12</td>
+<td>6</td>
+<td>5</td>
+<td><strong>35</strong></td>
+<td>源码或文档可见</td>
+<td>Basecamp 员工手册</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://github.com/18F/content-guide">18F/content-guide</a>（已归档）</td>
+<td>84</td>
+<td>GitHub 未识别（NOASSERTION），读仓库 LICENSE 原文</td>
+<td>1b1723d 2023-12-14</td>
+<td>12</td>
+<td>12</td>
+<td>4</td>
+<td>1</td>
+<td><strong>29</strong></td>
+<td>源码或文档可见</td>
+<td>18F 内容指南</td>
+<td>已归档</td>
+</tr>
+</tbody>
+</table>
+<p>每仓一张中文 SVG：<a href="media/repos/01.svg">01</a>、<a href="media/repos/02.svg">02</a>、<a href="media/repos/03.svg">03</a>、<a href="media/repos/04.svg">04</a>、<a href="media/repos/05.svg">05</a>、<a href="media/repos/06.svg">06</a>、<a href="media/repos/07.svg">07</a>、<a href="media/repos/08.svg">08</a>、<a href="media/repos/09.svg">09</a>、<a href="media/repos/10.svg">10</a>、<a href="media/repos/11.svg">11</a>、<a href="media/repos/12.svg">12</a>、<a href="media/repos/13.svg">13</a>、<a href="media/repos/14.svg">14</a>、<a href="media/repos/15.svg">15</a>、<a href="media/repos/16.svg">16</a>、<a href="media/repos/17.svg">17</a></p>
+<p><figure class="fig"><img alt="三分支图：正常、超时、人工退回" src="media/branches.svg" width="680" height="470" loading="lazy"><figcaption>一份材料评审的三条分支（SVG 示意图）</figcaption></figure></p>
+<details class="rcards"><summary>展开 17 张仓库评分卡（SVG）</summary><div class="rgrid"><figure><img src="media/repos/01.svg" alt="marp-team/marp-cli 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/02.svg" alt="btford/write-good 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/03.svg" alt="get-alex/alex 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/04.svg" alt="hakimel/reveal.js 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/05.svg" alt="slidevjs/slidev 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/06.svg" alt="errata-ai/vale 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/07.svg" alt="textlint/textlint 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/08.svg" alt="marp-team/marpit 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/09.svg" alt="impress/impress.js 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/10.svg" alt="retextjs/retext 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/11.svg" alt="typst/typst 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/12.svg" alt="quarto-dev/quarto-cli 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/13.svg" alt="jgm/pandoc 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/14.svg" alt="alphagov/govuk-design-system 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/15.svg" alt="mailchimp/content-style-guide 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/16.svg" alt="basecamp/handbook 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/17.svg" alt="18F/content-guide 评分卡" width="560" height="260" loading="lazy"></figure></div></details><h3>Top 3 实测</h3>
+<ol>
+<li><strong>marp-team/marp-cli — 实测通过</strong>。命令：cd trials/t3 &amp;&amp; npm i @marp-team/marp-cli write-good alex &amp;&amp; npx marp deck.md -o deck.html。把按六段结构写的 deck.md 生成 5 页幻灯片 HTML（109554 字节），marp-cli 4.5.1。</li>
+<li><strong>btford/write-good — 实测通过</strong>。命令同上，然后 node t3.mjs。对 6 句英文标题 / 句子检查：3 句被标出，共 5 条提示（被动语态、啰嗦、弱化语义的词等）；另拿一段中文试，标出 0 条，说明它对中文基本不起作用。write-good 1.0.8。</li>
+<li><strong>get-alex/alex — 实测通过</strong>。命令同上。同样 6 句里标出 1 句（「guys」建议换成 people 等）。alex 11.0.1。</li>
+</ol>
+<h3>最值得移植的机制</h3>
+<ul>
+<li><strong>write-good 的「规则 → 命中位置 + 理由」</strong>：每条提示都说明为什么被标出，本站 C 区照这个思路，标出形容词并说明「这句没有数字」。</li>
+<li><strong>marp-cli 的「Markdown → 分页幻灯片」</strong>：用「---」分页，天然对应「一屏一观点」，可以用来检查结构。</li>
+<li><strong>alex 的措辞检查</strong>：提示可能让人不适的用词，适合招聘材料和品牌手册。</li>
+</ul>
+<h2 id="s04">04 第一性原理 7 问</h2>
+<ol>
+<li><strong>商业表达最终要什么？</strong> 让读者相信，并做出下一步决定。</li>
+<li><strong>最小可评价单元是什么？</strong> 一段话或一屏：它在结构里承担哪一段，有没有证据。</li>
+<li><strong>哪些是硬约束？</strong> 事实要能核对；不复制他人的设计资产。</li>
+<li><strong>哪些是主观的？</strong> 分数本身。所以要写理由，并多人对比。</li>
+<li><strong>结构为什么重要？</strong> 先问题后产品，读者才知道为什么要听下去。</li>
+<li><strong>最便宜的验证方法？</strong> 找 2 个人独立打同一份材料，看分差。</li>
+<li><strong>什么情况说明评分卡没用？</strong> 分数高低和读者是否行动没有关系。</li>
+</ol>
+<p><strong>结论与行动</strong>：先把各档标准写清楚并校准，再考虑评分卡的分享和付费评审。</p>
+<h2 id="s05">05 网站与工具</h2>
+<ul>
+<li><strong>工具</strong>：A 评分卡、B 结构对照、C 文字提示、D 案例列表，全部在浏览器本地运行；打分和记录存在本机浏览器。</li>
+<li><strong>代码</strong>：lib/pitch-core.js（总分、判定、最弱项、结构顺序、句子提示），data/pitch.js（六项、六段、案例），app.js。</li>
+<li><strong>视觉</strong>：横格索引卡·讲稿提词（卡纸白、首行红线、浅蓝横线、铅笔石墨、荧光笔黄划重点，卡片编号角标、手写批注边栏）。</li>
+<li><strong>插图</strong>：2 张，均标「AI 生成」。</li>
+<li><strong>报告</strong>：report.md；去 AI 味记录 iterations/ROUND_LOG.md；测试在 trials/。</li>
+</ul>
+<h2 id="s06">06 100 倍放大（只分析，不改代码）</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>现在</th>
+<th>放大 100 倍后的问题</th>
+<th>应对（推断）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>材料数</td>
+<td>一次一份</td>
+<td>上千份材料</td>
+<td>记录入库，按类型统计</td>
+</tr>
+<tr>
+<td>评分人</td>
+<td>一个人自检</td>
+<td>多人打分，标准不一</td>
+<td>各档描述配示例，计算评分人之间的差异</td>
+</tr>
+<tr>
+<td>案例</td>
+<td>对话列出的 9 组</td>
+<td>数百个案例</td>
+<td>只存结构和链接，不存原设计</td>
+</tr>
+<tr>
+<td>行业</td>
+<td>不区分</td>
+<td>各行业顺序不同</td>
+<td>按行业给结构模板</td>
+</tr>
+<tr>
+<td>文字检查</td>
+<td>中文词表</td>
+<td>多语言</td>
+<td>英文用 write-good，中文扩充词表</td>
+</tr>
+<tr>
+<td>隐私</td>
+<td>本地处理</td>
+<td>上传材料涉及商业机密</td>
+<td>继续本地处理，不上传</td>
+</tr>
+<tr>
+<td>反馈</td>
+<td>无</td>
+<td>需要真实读者反馈</td>
+<td>记录材料发出后的行动率</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s07">07 20 项风险（对照 HMI 主线）</h2>
+<p>你的主线是游戏交互设计转汽车 HMI / 智能座舱。这个站和主线的关系较近：作品集讲解、面试陈述本身就是商业表达，评分卡可以直接用来自检。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>风险</th>
+<th>和 HMI 主线的关系</th>
+<th>应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>各档标准是本站拟定的</td>
+<td>无关</td>
+<td>标建议值</td>
+</tr>
+<tr>
+<td>2</td>
+<td>主观分数被当成客观判定</td>
+<td>同类：设计评审也有主观性</td>
+<td>写明自检参考</td>
+</tr>
+<tr>
+<td>3</td>
+<td>通用结构被硬套到所有类型</td>
+<td>无关</td>
+<td>只提示不同，不判错</td>
+</tr>
+<tr>
+<td>4</td>
+<td>占用转型时间</td>
+<td>直接冲突</td>
+<td>每周限 3 小时（建议值）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>附件拿不到，评分方法不全</td>
+<td>无关</td>
+<td>写明数据边界</td>
+</tr>
+<tr>
+<td>6</td>
+<td>案例拆解未核对原文</td>
+<td>无关</td>
+<td>标未核验</td>
+</tr>
+<tr>
+<td>7</td>
+<td>形容词词表误报</td>
+<td>无关</td>
+<td>写明只是提示</td>
+</tr>
+<tr>
+<td>8</td>
+<td>用户贴入机密材料</td>
+<td>无关</td>
+<td>本地处理，不上传</td>
+</tr>
+<tr>
+<td>9</td>
+<td>作品集讲解结构松散</td>
+<td>直接相关</td>
+<td>用评分卡自检作品集</td>
+</tr>
+<tr>
+<td>10</td>
+<td>面试陈述证据不足</td>
+<td>直接相关</td>
+<td>看「证据强度」一项</td>
+</tr>
+<tr>
+<td>11</td>
+<td>评分卡界面信息密度高</td>
+<td>相关：车机界面密度</td>
+<td>每项一行，分档横排</td>
+</tr>
+<tr>
+<td>12</td>
+<td>移动端单选按钮太小</td>
+<td>相关：触控目标</td>
+<td>分档做成可点的标签</td>
+</tr>
+<tr>
+<td>13</td>
+<td>本地记录被清掉</td>
+<td>无关</td>
+<td>提供 JSON 导出</td>
+</tr>
+<tr>
+<td>14</td>
+<td>多人对比需要后端</td>
+<td>无关</td>
+<td>先用导出文件对比</td>
+</tr>
+<tr>
+<td>15</td>
+<td>AI 生成插图被当成真实场景</td>
+<td>无关</td>
+<td>标「AI 生成」</td>
+</tr>
+<tr>
+<td>16</td>
+<td>付费评审的责任</td>
+<td>无关</td>
+<td>先不收费</td>
+</tr>
+<tr>
+<td>17</td>
+<td>行业模板不全</td>
+<td>相关：汽车行业发布会</td>
+<td>后续补汽车 / 座舱案例</td>
+</tr>
+<tr>
+<td>18</td>
+<td>评分标准随时间漂移</td>
+<td>无关</td>
+<td>记录标准版本</td>
+</tr>
+<tr>
+<td>19</td>
+<td>引用他人材料的版权</td>
+<td>无关</td>
+<td>只存结构和链接</td>
+</tr>
+<tr>
+<td>20</td>
+<td>技能沉淀</td>
+<td>直接相关</td>
+<td>把评分卡用在 HMI 作品集讲解上</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s08">08 心智模型</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>模型</th>
+<th>在本站怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>第一性原理</td>
+<td>表达是为了让读者行动</td>
+</tr>
+<tr>
+<td>2</td>
+<td>金字塔原理</td>
+<td>先结论后理由</td>
+</tr>
+<tr>
+<td>3</td>
+<td>问题—解决</td>
+<td>先问题后产品</td>
+</tr>
+<tr>
+<td>4</td>
+<td>证据等级</td>
+<td>数字和来源优于形容词</td>
+</tr>
+<tr>
+<td>5</td>
+<td>信号与噪声</td>
+<td>结构经济性</td>
+</tr>
+<tr>
+<td>6</td>
+<td>认知负荷</td>
+<td>一屏一观点</td>
+</tr>
+<tr>
+<td>7</td>
+<td>信任</td>
+<td>信任锚点</td>
+</tr>
+<tr>
+<td>8</td>
+<td>社会认同</td>
+<td>客户和案例</td>
+</tr>
+<tr>
+<td>9</td>
+<td>权威</td>
+<td>来源和资质</td>
+</tr>
+<tr>
+<td>10</td>
+<td>对比</td>
+<td>差异明确度</td>
+</tr>
+<tr>
+<td>11</td>
+<td>锚定</td>
+<td>先说现状代价</td>
+</tr>
+<tr>
+<td>12</td>
+<td>损失厌恶</td>
+<td>不改变的代价</td>
+</tr>
+<tr>
+<td>13</td>
+<td>行动召唤</td>
+<td>决策引导</td>
+</tr>
+<tr>
+<td>14</td>
+<td>评分者信度</td>
+<td>多人打分对比</td>
+</tr>
+<tr>
+<td>15</td>
+<td>校准</td>
+<td>用示例统一各档标准</td>
+</tr>
+<tr>
+<td>16</td>
+<td>反馈回路</td>
+<td>改前改后对比</td>
+</tr>
+<tr>
+<td>17</td>
+<td>奥卡姆剃刀</td>
+<td>六项足够</td>
+</tr>
+<tr>
+<td>18</td>
+<td>框架效应</td>
+<td>同一事实不同讲法</td>
+</tr>
+<tr>
+<td>19</td>
+<td>叙事弧</td>
+<td>六段结构</td>
+</tr>
+<tr>
+<td>20</td>
+<td>可逆性</td>
+<td>先自检再分享</td>
+</tr>
+<tr>
+<td>额外</td>
+<td>地图不是疆域</td>
+<td>评分卡是简化，不等于材料的全部效果</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s09">09 5 轮去 AI 味</h2>
+<ul>
+<li>R1：B 区一打开，六段都没填，就提示「缺：世界变化 / 问题、现状代价、……」六段全列出来，像是在批评一份还没开始填的材料</li>
+<li>R2：记录表表头只写「各项」，数字是「4 / 3 / 5 / 4 / 4 / 4」，看不出哪个数对应哪一项</li>
+<li>R3：总分旁边的进度条上有一条红线，但没有说明它是 24 分优秀线</li>
+<li>R4：初始状态总分是「0 / 30」，大号红色的 0 看起来像已经被判了不及格</li>
+<li>R5：C 区被标出的句子后面跟着「形容：…，这句没有数字」，批注和原句之间没有分隔，连起来读像原句的一部分</li>
+</ul>
+<p>详细记录见 iterations/ROUND_LOG.md。</p>
+<h2 id="verify">10 验证</h2>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>结果</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t1 核心单元 + 页面端到端（本地 Chromium）</td>
+<td>30/30</td>
+<td>trials/t1_result.json</td>
+</tr>
+<tr>
+<td>t3 Top 3 实测</td>
+<td>marp-cli 实测通过 / write-good 实测通过 / alex 实测通过</td>
+<td>trials/t3_result.json、trials/t3/</td>
+</tr>
+<tr>
+<td>t5 页面检查（本地）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0</td>
+<td>通过</td>
+<td>trials/t5_result.json</td>
+</tr>
+</tbody>
+</table>
+<h2>需要你本人确认</h2>
+<ul>
+<li>对话附件（9.2 KB Markdown）本站拿不到；里面如果有每项的打分方法，可以替换本站拟定的各档描述。</li>
+<li>六项、30 分、优秀线 ≥24 和六段结构来自对话，未独立核验。</li>
+<li>0–5 各档描述和形容词词表是本站拟定的建议值。</li>
+</ul>
+</article>
+</main>
+<footer class="foot"><p>代码 MIT 许可。评分是自检参考，不是对材料好坏的客观判定。<a href="report.md">report.md</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG</a> · <a href="https://github.com/wulinjun007/chat-38-pitch-structure-scorecard">GitHub</a></p></footer>
+<script src="assets/img-data.js"></script>
+<script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=window.IMG&&window.IMG[i.dataset.img];if(s)i.src=s;});</script>
+<script src="data/pitch.js"></script>
+<script src="lib/pitch-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
