@@ -181,8 +181,11 @@
 | 检查 | 结果 | 记录 |
 |---|---|---|
 | t1 核心单元 + 页面端到端（本地 Chromium） | 30/30 | trials/t1_result.json |
+| t1 页面端到端（线上 GitHub Pages） | 30/30 | trials/t1_live_result.json |
 | t3 Top 3 实测 | marp-cli 实测通过 / write-good 实测通过 / alex 实测通过 | trials/t3_result.json、trials/t3/ |
 | t5 页面检查（本地）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0 | 通过 | trials/t5_result.json |
+| t5 页面检查（线上）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0 | 通过 | trials/t5_live_result.json |
+| curl HEAD 全部文件 | 51/51 返回 200 | trials/head_check.txt |
 
 ## 需要你本人确认
 
